@@ -8,7 +8,7 @@ Source: https://isitagentready.com/andrewgreenhill.dev
 - [x] 2. sitemap.xml: Added root-level sitemap and linked it from robots.txt.
 - [x] 3. Link headers on homepage: Cloudflare response header rule added; check now passes.
 - [x] 4. DNS for AI Discovery (DNS-AID): HTTPS records and DNSSEC enabled; check now passes.
-- [ ] 5. Markdown negotiation: Cloudflare Markdown for Agents not enabled yet.
+- [ ] 5. Markdown negotiation: blocked for now by Cloudflare Pro plan requirement (deferred).
 - [ ] 6-14) Remaining recommendations pending implementation (to be added here in exact order from your report).
 
 ## Recommendation 5 Details
@@ -31,6 +31,16 @@ Source: https://isitagentready.com/andrewgreenhill.dev
 - Preferred (zone-wide): enable **Markdown for Agents** under Cloudflare AI Crawl Control for the zone.
 - Alternative (scoped): create a Configuration Rule and set **Markdown for Agents = On** for host `andrewgreenhill.dev` and path `/` (or broader path scope).
 - No repo application code change is required for this recommendation when Cloudflare conversion is used.
+
+### Current Constraint
+
+- Cloudflare dashboard currently requires a Pro plan to enable Markdown for Agents for this zone.
+- Project decision: do not upgrade plan at this time, so recommendation #5 is deferred.
+
+### Non-upgrade Alternatives (Future)
+
+- Implement a custom edge conversion flow (for example via Cloudflare Workers) that serves markdown when `Accept: text/markdown` is requested.
+- Migrate hosting/path handling to a platform where markdown negotiation can be configured without paid plan constraints.
 
 ### Verification for Recommendation 5
 
