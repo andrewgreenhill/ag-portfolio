@@ -9,7 +9,31 @@ Source: https://isitagentready.com/andrewgreenhill.dev
 - [x] 3. Link headers on homepage: Cloudflare response header rule added; check now passes.
 - [x] 4. DNS for AI Discovery (DNS-AID): HTTPS records and DNSSEC enabled; check now passes.
 - [ ] 5. Markdown negotiation: blocked for now by Cloudflare Pro plan requirement (deferred).
-- [ ] 6-14) Remaining recommendations pending implementation (to be added here in exact order from your report).
+- [x] 6. Content Signals in robots.txt: `Content-Signal` directive added and check now passes.
+- [ ] 7-14) Remaining recommendations pending implementation (to be added here in exact order from your report).
+
+## Recommendation 6 Details
+
+- Title: Content Signals in robots.txt
+- Goal: Declare AI content usage preferences with Content Signals in robots.txt.
+- Issue: No Content Signals found in robots.txt.
+- Fix summary: add `Content-Signal` directives in `robots.txt` defining preferences for `ai-train`, `search`, and `ai-input`.
+- Skill: https://isitagentready.com/.well-known/agent-skills/content-signals/SKILL.md
+- Docs: https://contentsignals.org/ and https://datatracker.ietf.org/doc/draft-romm-aipref-contentsignals/
+
+### Implemented in Repo
+
+- Added `Content-Signal: ai-train=no, search=yes, ai-input=no` to `public/robots.txt`.
+
+### Verification for Recommendation 6
+
+- Confirm `GET /robots.txt` returns 200 and contains a `Content-Signal:` directive line.
+- Re-run scanner and confirm `checks.botAccessControl.contentSignals.status` is `pass`.
+
+### Completion Status
+
+- Live robots now includes `Content-Signal: ai-train=no, search=yes, ai-input=no`.
+- Re-scan outcome: `checks.botAccessControl.contentSignals.status = pass`.
 
 ## Recommendation 5 Details
 
