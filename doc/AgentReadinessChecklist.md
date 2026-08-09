@@ -8,7 +8,37 @@ Source: https://isitagentready.com/andrewgreenhill.dev
 - [x] 2. sitemap.xml: Added root-level sitemap and linked it from robots.txt.
 - [x] 3. Link headers on homepage: Cloudflare response header rule added; check now passes.
 - [x] 4. DNS for AI Discovery (DNS-AID): HTTPS records and DNSSEC enabled; check now passes.
-- [ ] 5-14) Remaining recommendations pending implementation (to be added here in exact order from your report).
+- [ ] 5. Markdown negotiation: Cloudflare Markdown for Agents not enabled yet.
+- [ ] 6-14) Remaining recommendations pending implementation (to be added here in exact order from your report).
+
+## Recommendation 5 Details
+
+- Title: Markdown Negotiation
+- Goal: Return HTML responses as markdown when agents request it.
+- Issue: Site does not support Markdown for Agents.
+- Fix summary: Enable Markdown for Agents so requests with `Accept: text/markdown` return markdown with `Content-Type: text/markdown`, while normal browser requests continue receiving HTML.
+- Skill: https://isitagentready.com/.well-known/agent-skills/markdown-negotiation/SKILL.md
+- Docs: https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/
+
+### Audit Summary
+
+- Scanner request: `GET /` with `Accept: text/markdown`
+- Current response: `200` with `Content-Type: text/html; charset=utf-8`
+- Conclusion: markdown content negotiation is not enabled yet.
+
+### Required Hosting/CDN Step (Cloudflare)
+
+- Preferred (zone-wide): enable **Markdown for Agents** under Cloudflare AI Crawl Control for the zone.
+- Alternative (scoped): create a Configuration Rule and set **Markdown for Agents = On** for host `andrewgreenhill.dev` and path `/` (or broader path scope).
+- No repo application code change is required for this recommendation when Cloudflare conversion is used.
+
+### Verification for Recommendation 5
+
+- Direct request check:
+  - Request header: `Accept: text/markdown`
+  - Expected response header: `Content-Type: text/markdown; charset=utf-8`
+  - Optional header: `x-markdown-tokens`
+- Re-run scanner and confirm `checks.contentAccessibility.markdownNegotiation.status` is `pass`.
 
 ## Recommendation 3 Details
 
