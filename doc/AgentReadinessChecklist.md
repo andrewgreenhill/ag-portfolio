@@ -10,7 +10,37 @@ Source: https://isitagentready.com/andrewgreenhill.dev
 - [x] 4. DNS for AI Discovery (DNS-AID): HTTPS records and DNSSEC enabled; check now passes.
 - [ ] 5. Markdown negotiation: blocked for now by Cloudflare Pro plan requirement (deferred).
 - [x] 6. Content Signals in robots.txt: `Content-Signal` directive added and check now passes.
-- [ ] 7-14) Remaining recommendations pending implementation (to be added here in exact order from your report).
+- [x] 7. API Catalog: `/.well-known/api-catalog` published and check now passes.
+- [ ] 8-14) Remaining recommendations pending implementation (to be added here in exact order from your report).
+
+## Recommendation 7 Details
+
+- Title: API Catalog
+- Goal: Publish an API catalog for automated API discovery (RFC 9727).
+- Issue: API Catalog not found.
+- Fix summary: publish `/.well-known/api-catalog` with `application/linkset+json` content that includes `linkset` entries containing `anchor`, `service-desc`, `service-doc`, and `status` links.
+- Skill: https://isitagentready.com/.well-known/agent-skills/api-catalog/SKILL.md
+- Docs: https://www.rfc-editor.org/rfc/rfc9727 and https://www.rfc-editor.org/rfc/rfc9264
+
+### Implemented in Repo
+
+- Added `public/.well-known/api-catalog` with RFC-style `linkset` JSON.
+- Updated `public/.well-known/api-catalog.json` to match `linkset` format for compatibility.
+- Added `public/.well-known/openapi.json` for `service-desc` relation.
+- Added `public/healthz.json` for `status` relation.
+- Added `public/.nojekyll` so GitHub Pages serves `.well-known/*` files instead of filtering them.
+- Updated deploy script to publish dotfiles (`--dotfiles`) so `.well-known/*` and `.nojekyll` are actually pushed to `gh-pages`.
+
+### Verification for Recommendation 7
+
+- Confirm `GET /.well-known/api-catalog` returns 200.
+- Confirm response can be parsed as linkset JSON with `anchor`, `service-desc`, `service-doc`, and `status` entries.
+- Re-run scanner and confirm `checks.discovery.apiCatalog.status` is `pass`.
+
+### Completion Status
+
+- Live `/.well-known/api-catalog` now returns 200 on the custom domain.
+- Re-scan outcome: `checks.discovery.apiCatalog.status = pass`.
 
 ## Recommendation 6 Details
 
