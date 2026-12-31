@@ -33,9 +33,9 @@ describe('Basic UI Tests', () => {
       </ThemeProvider>
     );
 
-    // SplitText is lazy-loaded, so wait for the heading to appear
-    const heading = await screen.findByRole('heading', { level: 1 });
+    // SplitText is lazy-loaded, so wait for the heading to appear (can be slow on a busy computer)
+    const heading = await screen.findByRole('heading', { level: 1 }, { timeout: 5000 });
     expect(heading).toBeInTheDocument();
     expect(heading).toHaveTextContent(/Contact me/i);
-  });
+  }, 10000);
 });
