@@ -1,4 +1,4 @@
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 import { vi } from 'vitest';
 
 // Polyfill window.matchMedia for gsap/ScrollTrigger in the jsdom test environment

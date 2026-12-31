@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 import { HashRouter, MemoryRouter } from 'react-router-dom';
 import App from '../App';
 import { ThemeProvider } from '../theme/ThemeContext';
