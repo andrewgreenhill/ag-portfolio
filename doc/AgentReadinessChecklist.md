@@ -62,7 +62,7 @@ Source: https://isitagentready.com/andrewgreenhill.dev
 
 ### Completion Status
 
-- First deployed on 2026-08-09 with `ai-input=no`. Changed to `ai-input=yes` on 2026-12-31, so that AI tools may use the portfolio in their answers (needs redeploying).
+- First deployed on 2026-08-09 with `ai-input=no`. Changed to `ai-input=yes` on 2026-12-31, so that AI tools may use the portfolio in their answers.
 - Re-scan outcome: `checks.botAccessControl.contentSignals.status = pass`.
 
 ## Recommendation 5 Details
