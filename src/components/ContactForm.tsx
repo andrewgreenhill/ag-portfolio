@@ -1,10 +1,11 @@
 import { useForm } from 'react-hook-form';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import ReCAPTCHA from 'react-google-recaptcha';
 import { IContactFormData } from '../types';
 import './ContactForm.css';
 import { emailAddressPattern, messageSummary, sanitizeInput } from '../assets/utils';
+import { sendContactMessage } from '../utils/sendContactMessage';
 import {
   errorMessageClasses,
   formFieldColourClasses,
@@ -14,6 +15,7 @@ import {
   bodyTextColourClasses,
   submitButtonColourClasses,
   formErrorColourClasses,
+  hyperlinkClasses,
 } from '../assets/constants';
 import { useTheme } from '../theme/ThemeContext';
 
@@ -55,7 +57,7 @@ function ContactForm({ titleMessage }: ContactFormProps): JSX.Element {
   const [soonAfterSubmit, setSoonAfterSubmit] = useState<boolean>(false); // Used for rate limiting
   const [isSubmitted, setIsSubmitted] = useState(false); // Used for the success modal
   const [status, setStatus] = useState<'' | 'success' | 'error'>('');
-  const [requestError, setRequestError] = useState<string>('');
+  const recaptchaRef = useRef<ReCAPTCHA>(null);
 
   const clearStatus = () => {
     if (status) setStatus('');
@@ -82,7 +84,7 @@ function ContactForm({ titleMessage }: ContactFormProps): JSX.Element {
       return;
     }
 
-    // Send form data via FormSubmit.co or EmailJS
+    // Send form data via Formspree
     try {
       if (!SEND_EMAIL_ENDPOINT) {
         throw new Error('Email sending set-up is missing.');
@@ -90,8 +92,6 @@ function ContactForm({ titleMessage }: ContactFormProps): JSX.Element {
       if (!RECAPTCHA_SITE_KEY) {
         throw new Error('ReCAPTCHA set-up is missing.');
       }
-      if (!captchaValue) throw new Error('Captcha failed');
-      // * Why wasn't there an error message due to missing variable/s?!!! Set env variables for GitHub pages!: Verify captchaValue with Google ReCAPTCHA API
 
       const emailData = {
         name: sanitizeInput(data.name, true),
@@ -99,34 +99,26 @@ function ContactForm({ titleMessage }: ContactFormProps): JSX.Element {
         phone: sanitizeInput(data.phone || '', true),
         website: sanitizeInput(data.website || '', true),
         message: sanitizeInput(data.message),
-        // Add fields as per https://formsubmit.co/documentation
         _subject: `Message from ${data.name} re ${messageSummary(data.message)}`,
-        _replyto: data.email,
-        _template: 'table',
-        _captcha: 'false', // I'll handle captcha
-        // _autoresponse: 'Thank you for your message. I will get back to you soon.',
+        'g-recaptcha-response': captchaValue, // Lets Formspree verify the reCAPTCHA
       };
 
-      const response = await fetch(SEND_EMAIL_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(emailData),
-      });
+      await sendContactMessage(SEND_EMAIL_ENDPOINT, emailData);
 
-      if (response.ok) {
-        setStatus('success');
-        setSoonAfterSubmit(true); // For rate limiting
-        setTimeout(() => setSoonAfterSubmit(false), 5000); // Reset after 5 seconds
-        // Show the modal on successful form submission
-        setIsSubmitted(true);
-      } else {
-        throw new Error('Failed to send');
-      }
+      setStatus('success');
+      setSoonAfterSubmit(true); // For rate limiting
+      setTimeout(() => setSoonAfterSubmit(false), 5000); // Reset after 5 seconds
+      // Show the modal on successful form submission
+      setIsSubmitted(true);
     } catch (error) {
-      const err = error as { message?: string };
-      setRequestError(err?.message || 'Failed to send');
+      console.error('Contact form:', error);
       setStatus('error');
     }
+
+    // A reCAPTCHA token can only be used once, so a new one is needed for another attempt
+    recaptchaRef.current?.reset();
+    setCaptchaValue(null);
+    setHasClickedSubmit(false);
   };
 
   /** Handle change to a form field that is required */
@@ -269,6 +261,7 @@ function ContactForm({ titleMessage }: ContactFormProps): JSX.Element {
         {haveSendDetails && (
           <div className="recaptcha-container pt-2 md:pt-4 pb-1 md:pb-2">
             <ReCAPTCHA
+              ref={recaptchaRef}
               sitekey={RECAPTCHA_SITE_KEY}
               onChange={(value: string | null) => setCaptchaValue(value)}
             />
@@ -294,6 +287,7 @@ function ContactForm({ titleMessage }: ContactFormProps): JSX.Element {
           }}
           whileTap={{ scale: haveSendDetails ? 0.95 : 1 }}
           type="submit"
+          disabled={isSubmitting}
           className={`contact-send-button inline-block px-6 ${bodyTextColourClasses} py-2 rounded ${submitButtonColourClasses} transition`}
           style={{ color: isDark ? '#ffffff' : '#000000' }}
         >
@@ -309,13 +303,17 @@ function ContactForm({ titleMessage }: ContactFormProps): JSX.Element {
           <p className={`${successMessageColourClasses} text-center mb-4`}>Message sent!</p>
         )}
         {status === 'error' && (
-          <p className={`${errorMessageClasses} text-center mb-4`}>
-            Something went wrong when attempting to send.
-            {requestError === 'NetworkError when attempting to fetch resource.' ||
-            requestError === 'Failed to fetch'
-              ? ' It appears that the email sending service is down.'
-              : ''}{' '}
-            Please try again later or use LinkedIn to contact me.
+          <p role="alert" className={`${errorMessageClasses} text-center mb-4`}>
+            Sorry, your message could not be confirmed as sent. What you typed is still here, so you
+            can try again, or contact me on{' '}
+            <a
+              href="https://www.linkedin.com/in/andrew-greenhill"
+              target="_blank"
+              className={hyperlinkClasses}
+            >
+              LinkedIn
+            </a>
+            .
           </p>
         )}
       </form>
