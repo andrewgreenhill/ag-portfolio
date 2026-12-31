@@ -8,7 +8,101 @@ Source: https://isitagentready.com/andrewgreenhill.dev
 - [x] 2. sitemap.xml: Added root-level sitemap and linked it from robots.txt.
 - [x] 3. Link headers on homepage: Cloudflare response header rule added; check now passes.
 - [x] 4. DNS for AI Discovery (DNS-AID): HTTPS records and DNSSEC enabled; check now passes.
-- [ ] 5-14) Remaining recommendations pending implementation (to be added here in exact order from your report).
+- [ ] 5. Markdown negotiation: blocked for now by Cloudflare Pro plan requirement (deferred).
+- [x] 6. Content Signals in robots.txt: `Content-Signal` directive added and check now passes.
+- [x] 7. API Catalog: `/.well-known/api-catalog` published and check now passes.
+- [ ] 8-14) Remaining recommendations pending implementation (to be added here in exact order from your report).
+
+## Recommendation 7 Details
+
+- Title: API Catalog
+- Goal: Publish an API catalog for automated API discovery (RFC 9727).
+- Issue: API Catalog not found.
+- Fix summary: publish `/.well-known/api-catalog` with `application/linkset+json` content that includes `linkset` entries containing `anchor`, `service-desc`, `service-doc`, and `status` links.
+- Skill: https://isitagentready.com/.well-known/agent-skills/api-catalog/SKILL.md
+- Docs: https://www.rfc-editor.org/rfc/rfc9727 and https://www.rfc-editor.org/rfc/rfc9264
+
+### Implemented in Repo
+
+- Added `public/.well-known/api-catalog` with RFC-style `linkset` JSON.
+- Updated `public/.well-known/api-catalog.json` to match `linkset` format for compatibility.
+- Added `public/.well-known/openapi.json` for `service-desc` relation.
+- Added `public/healthz.json` for `status` relation.
+- Added `public/.nojekyll` so GitHub Pages serves `.well-known/*` files instead of filtering them.
+- Updated deploy script to publish dotfiles (`--dotfiles`) so `.well-known/*` and `.nojekyll` are actually pushed to `gh-pages`.
+
+### Verification for Recommendation 7
+
+- Confirm `GET /.well-known/api-catalog` returns 200.
+- Confirm response can be parsed as linkset JSON with `anchor`, `service-desc`, `service-doc`, and `status` entries.
+- Re-run scanner and confirm `checks.discovery.apiCatalog.status` is `pass`.
+
+### Completion Status
+
+- Live `/.well-known/api-catalog` now returns 200 on the custom domain.
+- Re-scan outcome: `checks.discovery.apiCatalog.status = pass`.
+
+## Recommendation 6 Details
+
+- Title: Content Signals in robots.txt
+- Goal: Declare AI content usage preferences with Content Signals in robots.txt.
+- Issue: No Content Signals found in robots.txt.
+- Fix summary: add `Content-Signal` directives in `robots.txt` defining preferences for `ai-train`, `search`, and `ai-input`.
+- Skill: https://isitagentready.com/.well-known/agent-skills/content-signals/SKILL.md
+- Docs: https://contentsignals.org/ and https://datatracker.ietf.org/doc/draft-romm-aipref-contentsignals/
+
+### Implemented in Repo
+
+- Added `Content-Signal: ai-train=no, search=yes, ai-input=yes` to `public/robots.txt`.
+
+### Verification for Recommendation 6
+
+- Confirm `GET /robots.txt` returns 200 and contains a `Content-Signal:` directive line.
+- Re-run scanner and confirm `checks.botAccessControl.contentSignals.status` is `pass`.
+
+### Completion Status
+
+- First deployed on 2026-08-09 with `ai-input=no`. Changed to `ai-input=yes` on 2026-12-31, so that AI tools may use the portfolio in their answers.
+- Re-scan outcome: `checks.botAccessControl.contentSignals.status = pass`.
+
+## Recommendation 5 Details
+
+- Title: Markdown Negotiation
+- Goal: Return HTML responses as markdown when agents request it.
+- Issue: Site does not support Markdown for Agents.
+- Fix summary: Enable Markdown for Agents so requests with `Accept: text/markdown` return markdown with `Content-Type: text/markdown`, while normal browser requests continue receiving HTML.
+- Skill: https://isitagentready.com/.well-known/agent-skills/markdown-negotiation/SKILL.md
+- Docs: https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/
+
+### Audit Summary
+
+- Scanner request: `GET /` with `Accept: text/markdown`
+- Current response: `200` with `Content-Type: text/html; charset=utf-8`
+- Conclusion: markdown content negotiation is not enabled yet.
+
+### Required Hosting/CDN Step (Cloudflare)
+
+- Preferred (zone-wide): enable **Markdown for Agents** under Cloudflare AI Crawl Control for the zone.
+- Alternative (scoped): create a Configuration Rule and set **Markdown for Agents = On** for host `andrewgreenhill.dev` and path `/` (or broader path scope).
+- No repo application code change is required for this recommendation when Cloudflare conversion is used.
+
+### Current Constraint
+
+- Cloudflare dashboard currently requires a Pro plan to enable Markdown for Agents for this zone.
+- Project decision: do not upgrade plan at this time, so recommendation #5 is deferred.
+
+### Non-upgrade Alternatives (Future)
+
+- Implement a custom edge conversion flow (for example via Cloudflare Workers) that serves markdown when `Accept: text/markdown` is requested.
+- Migrate hosting/path handling to a platform where markdown negotiation can be configured without paid plan constraints.
+
+### Verification for Recommendation 5
+
+- Direct request check:
+  - Request header: `Accept: text/markdown`
+  - Expected response header: `Content-Type: text/markdown; charset=utf-8`
+  - Optional header: `x-markdown-tokens`
+- Re-run scanner and confirm `checks.contentAccessibility.markdownNegotiation.status` is `pass`.
 
 ## Recommendation 3 Details
 
