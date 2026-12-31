@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Andrew Greenhill Portfolio API",
-    "version": "1.0.0",
-    "description": "Public discovery description for portfolio-integrated API surfaces."
+    "title": "Andrew Greenhill Portfolio",
+    "version": "1.0.1",
+    "description": "This is a static portfolio site. It has no public API for sending messages. To contact Andrew Greenhill, a person can use the contact form at https://andrewgreenhill.dev/#/contact"
   },
   "servers": [
     {
@@ -11,16 +11,26 @@
     }
   ],
   "paths": {
-    "/contact": {
-      "post": {
-        "summary": "Submit a contact message",
-        "description": "This operation is implemented by an external endpoint configured via environment variables.",
+    "/healthz.json": {
+      "get": {
+        "summary": "Check that the site is up",
         "responses": {
           "200": {
-            "description": "Message accepted"
-          },
-          "400": {
-            "description": "Invalid input"
+            "description": "The site is up",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "const": "ok"
+                    }
+                  },
+                  "required": ["status"]
+                }
+              }
+            }
           }
         }
       }
