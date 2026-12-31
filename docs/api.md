@@ -1,10 +1,11 @@
 # API Documentation
 
-This site is primarily a static portfolio and does not expose a public versioned REST API.
+This site is a static portfolio and does not expose a public REST API.
 
-## Contact Submission
+## Contact
 
-- Purpose: Receive contact form submissions from the portfolio site.
-- Endpoint: Configured through runtime environment variable `VITE_SEND_EMAIL_ENDPOINT`.
-- Authentication: Managed by the backing service provider.
-- Notes: The endpoint implementation is external to this static site repository.
+There is no API for sending messages. To contact Andrew Greenhill, a person can use the contact form at https://andrewgreenhill.dev/#/contact (it includes a reCAPTCHA), or LinkedIn at https://www.linkedin.com/in/andrew-greenhill
+
+## Site Status
+
+- `GET https://andrewgreenhill.dev/healthz.json` returns `{"status": "ok"}` when the site is up.
