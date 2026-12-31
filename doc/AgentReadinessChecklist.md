@@ -53,7 +53,7 @@ Source: https://isitagentready.com/andrewgreenhill.dev
 
 ### Implemented in Repo
 
-- Added `Content-Signal: ai-train=no, search=yes, ai-input=no` to `public/robots.txt`.
+- Added `Content-Signal: ai-train=no, search=yes, ai-input=yes` to `public/robots.txt`.
 
 ### Verification for Recommendation 6
 
@@ -62,7 +62,7 @@ Source: https://isitagentready.com/andrewgreenhill.dev
 
 ### Completion Status
 
-- Live robots now includes `Content-Signal: ai-train=no, search=yes, ai-input=no`.
+- First deployed on 2026-08-09 with `ai-input=no`. Changed to `ai-input=yes` on 2026-12-31, so that AI tools may use the portfolio in their answers (needs redeploying).
 - Re-scan outcome: `checks.botAccessControl.contentSignals.status = pass`.
 
 ## Recommendation 5 Details
