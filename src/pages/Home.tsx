@@ -25,11 +25,12 @@ function MainScreenHeadingsAndButtons() {
       style={{ backgroundColor: `rgba(255, 255, 255, ${isDark ? '0.25' : '0.75'})` }} // Translucent white
     >
       <h1 className="!text-2xl sm:!text-3xl md:!text-4xl font-bold">
-        I'm a Frontend Developer specialising in React and TypeScript
+        I'm a Software Engineer who builds full-stack web applications
       </h1>
       <br />
       <h2 className="!text-xl sm:!text-xl md:!text-2xl font-bold">
-        I build modern, responsive, user-friendly web applications.
+        I create software that's practical and easy to use, mainly with React, Next.js and
+        TypeScript
       </h2>
       <div className="mt-8 flex justify-center space-x-4">
         {/** Button border colour tracks theme: black in light mode, gray-300 in dark mode */}

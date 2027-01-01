@@ -78,18 +78,25 @@ function About() {
         </div>
         <section className="space-y-4">
           <p className={aboutSectionClasses}>
-            I am a professional software engineer specializing in front-end development. My
-            experience includes building web applications using React.js, TypeScript, and related
-            web technologies. Known for my commitment, attention to detail, and persistence, I take
-            ownership of projects from start to finish — from understanding the specifications,
-            developing functional code, collaborating with stakeholders, to post-deployment
-            maintenance. I am passionate about delivering user-centric solutions that solve business
-            problems.
+            I am a software engineer who builds full-stack web applications. My strongest skills are
+            in the front end, with React, Next.js and TypeScript, and I also work on databases,
+            back-end services and deployment, using Supabase, PostgreSQL, AWS and Vercel. I most
+            enjoy working on applications: making useful functionality that is reliable and easy to
+            use.
           </p>
           <p className={aboutSectionClasses}>
-            My experience across diverse roles in software development, technical support, and
-            customer success has strengthened my ability to understand end-user needs and build
-            practical, scalable applications. See more at{' '}
+            Before moving into software development full time, I spent many years helping people to
+            use software, through technical support, training, customer success and solutions
+            engineering, in industries including mining, construction and geospatial. That taught me
+            to ask what people really need, explain technical things clearly, and notice where
+            software gets in their way. Since then, I have worked as a developer in workplace safety
+            software and advertising.
+          </p>
+          <p className={aboutSectionClasses}>
+            I take ownership of projects from start to finish: understanding what is needed, working
+            with stakeholders and designers, developing and testing, then deploying and maintaining
+            the result. I use AI tools such as Claude Code to help me work and learn faster, and I
+            review and test what they produce, because I am responsible for the result. See more at{' '}
             <a
               className={hyperlinkClasses}
               target="_blank"
@@ -174,6 +181,24 @@ function About() {
             alt="Hexadecimal editor screenshot"
             className="rounded-lg shadow-lg mt-4 mx-auto m-4"
           />
+        </section>
+
+        <section className="mt-16 space-y-4">
+          <h2 className={`text-2xl font-bold ${headingColourClasses} text-center`}>
+            Organisations
+          </h2>
+          <p className={aboutSectionClasses}>
+            I am a member of the{' '}
+            <a
+              className={hyperlinkClasses}
+              target="_blank"
+              rel="noreferrer"
+              href="https://www.itpa.org.au"
+            >
+              Information Technology Professionals Association (ITPA)
+            </a>
+            .
+          </p>
         </section>
         <div className="text-right mt-8">
           <a

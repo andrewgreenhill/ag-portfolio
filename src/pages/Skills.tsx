@@ -46,7 +46,8 @@ function Skills() {
                 'React.js and related technologies like React Query, React Hook Form and Redux',
                 'Next.js',
                 'HTML',
-                'CSS, SASS/SCSS',
+                'CSS, SASS/SCSS and Tailwind CSS',
+                'Content management systems: Storyblok and WordPress/Elementor',
               ].map((skill) => (
                 <li key={skill} className="hanging-indent">
                   {skill}
@@ -59,7 +60,7 @@ function Skills() {
           <div className={cardClassNames}>
             <h2 className={skillsH2Classes}>Backend and Other</h2>
             <ul className={skillsULClasses}>
-              {['Supabase', 'AWS and Vercel', 'APIs', 'Python'].map((skill) => (
+              {['Supabase and PostgreSQL', 'AWS and Vercel', 'APIs', 'Python'].map((skill) => (
                 <li key={skill} className="hanging-indent">
                   {skill}
                 </li>
@@ -74,8 +75,10 @@ function Skills() {
               {[
                 'Create React App and Vite',
                 'IDEs: Visual Studio Code, Sublime Text, some Visual Studio, and VSC extensions including ES Lint, Prettier, Code Runner, Copilot, GitLens, etc',
-                'Testing: JEST and Vitest',
+                'Testing: JEST, Vitest and Playwright',
                 'Source control: Git, GitHub and Bitbucket',
+                'Claude Code',
+                'Figma',
                 'Virtualisation: Docker',
                 'Zapier and its CLI',
                 'Package managers: npm and yarn',
@@ -97,6 +100,7 @@ function Skills() {
                 'Attention to detail',
                 'Commitment, determination and persistence',
                 'My experience across diverse roles in software development, technical support, and customer success has strengthened my ability to understand end-user needs. I am passionate about delivering user-centric solutions that solve business problems.',
+                'Agile methodology',
               ].map((skill) => (
                 <li key={skill} className="hanging-indent">
                   {skill}
