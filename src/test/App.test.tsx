@@ -6,8 +6,8 @@ import App from '../App';
 import { ThemeProvider } from '../theme/ThemeContext';
 
 describe('Basic UI Tests', () => {
-  // Check that the home page has an H1 containing "Frontend Developer"
-  it('should display an H1 tag containing "Frontend Developer" on the home page', () => {
+  // Check that the home page has an H1 containing "Software Engineer"
+  it('should display an H1 tag containing "Software Engineer" on the home page', () => {
     render(
       // Simulate visiting home page
       <ThemeProvider>
@@ -19,7 +19,7 @@ describe('Basic UI Tests', () => {
 
     const heading = screen.getByRole('heading', { level: 1 });
     expect(heading).toBeInTheDocument();
-    expect(heading).toHaveTextContent(/Frontend Developer/i);
+    expect(heading).toHaveTextContent(/Software Engineer/i);
   });
 
   // Check that the Contact page has an H1 containing "Contact me"
