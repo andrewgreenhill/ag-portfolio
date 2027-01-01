@@ -48,7 +48,7 @@ function DisplayProject({ projectData }: { projectData: IProjectRecord }) {
     <div className="text-left">
       <ProjectName projectName={projectData.projectName} />
       <MarkdownField label="" markdownText={projectData.projectDescription} />
-      {projectData.images?.length > 0 && <Images images={[projectData.images[0]]} />}
+      {projectData.images?.length > 0 && <Images images={projectData.images} />}
       <MarkdownField label="My role and contributions: " markdownText={projectData.myRole} />
       <MarkdownField label="Technologies: " markdownText={projectData.technologies} />
       <MarkdownField label="Demo: " markdownText={projectData.link2Demo} />
