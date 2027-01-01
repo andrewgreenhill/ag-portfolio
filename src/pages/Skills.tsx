@@ -81,8 +81,8 @@ function Skills() {
               {[
                 'AI-assisted development: Claude Code and GitHub Copilot',
                 'Visual Studio Code, ESLint and Prettier',
-                'Vite',
                 'Testing: Playwright, Vitest and Jest',
+                'Vite',
                 'Source control: Git, GitHub and Bitbucket',
                 'Figma',
                 'Docker',
