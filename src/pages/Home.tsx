@@ -29,8 +29,8 @@ function MainScreenHeadingsAndButtons() {
       </h1>
       <br />
       <h2 className="!text-xl sm:!text-xl md:!text-2xl font-bold">
-        I create software that's practical and easy to use, mainly with React, Next.js and
-        TypeScript
+        I create software that's practical and easy to use, mainly with React, Next.js, TypeScript
+        and Supabase
       </h2>
       <div className="mt-8 flex justify-center space-x-4">
         {/** Button border colour tracks theme: black in light mode, gray-300 in dark mode */}
