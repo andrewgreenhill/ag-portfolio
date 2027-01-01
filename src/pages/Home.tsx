@@ -6,8 +6,8 @@ import { homeButtonColourClasses, bodyTextColourClasses } from '../assets/consta
 import { useTheme } from '../theme/ThemeContext';
 
 const baseURL = import.meta.env.BASE_URL || '';
-const lightImage = `${baseURL}images/Backdrop/Perth_CBD_skyline_from_State_War_Memorial_Lookout,_2023,_04_b.jpg`;
-const darkImage = `${baseURL}images/Backdrop/Perth_CBD_from_KingsPark(simulated).jpg`;
+const lightImage = `${baseURL}images/Backdrop/Perth_CBD_skyline_from_State_War_Memorial_Lookout,_2023,_04_b.webp`;
+const darkImage = `${baseURL}images/Backdrop/Perth_CBD_from_KingsPark(simulated).webp`;
 
 // Hook to detect dark mode using global theme state
 function useDarkMode() {
