@@ -39,8 +39,7 @@ const projectsData: IProjectRecord[] = [
     myRole:
       'I designed and built my portfolio repository from the ground up, without using a template.',
     technologies: 'TypeScript, React.js, Tailwind CSS, Vite, Markdown, and GitHub Pages.',
-    link2Demo:
-      '[https://andrewgreenhill.github.io/ag-portfolio](https://andrewgreenhill.github.io/ag-portfolio)',
+    link2Demo: '[https://andrewgreenhill.dev](https://andrewgreenhill.dev)',
     link2Code:
       '[https://github.com/andrewgreenhill/ag-portfolio](https://github.com/andrewgreenhill/ag-portfolio)',
     images: ['images/Misc/Portfolio.webp'],
