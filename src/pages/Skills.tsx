@@ -104,7 +104,7 @@ function Skills() {
                 'Problem-solving, troubleshooting, analysis',
                 'Attention to detail',
                 'Commitment, determination and persistence',
-                'Understanding what users need, from years in technical support, training and customer success',
+                'My experience in technical support, training and customer success has strengthened my ability to understand end-user needs',
                 'Agile methodology',
               ].map((skill) => (
                 <li key={skill} className="hanging-indent">
