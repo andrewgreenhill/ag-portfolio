@@ -12,7 +12,7 @@ import { useHeadingFlags } from '../theme/HeadingContext';
 const SplitText = lazy(() => import('../utils/SplitText'));
 
 /**
- * The Skills page displays a list of my skills in frontend, other, tools, and soft skills.
+ * The Skills page displays a list of my skills in frontend, backend and cloud, tools, and soft skills.
  * @returns The Skills page
  */
 function Skills() {
@@ -58,9 +58,15 @@ function Skills() {
 
           {/* Other Skills Card */}
           <div className={cardClassNames}>
-            <h2 className={skillsH2Classes}>Backend and Other</h2>
+            <h2 className={skillsH2Classes}>Backend and cloud</h2>
             <ul className={skillsULClasses}>
-              {['Supabase and PostgreSQL', 'AWS and Vercel', 'APIs', 'Python'].map((skill) => (
+              {[
+                'Supabase and PostgreSQL, including SQL, migrations and row-level security',
+                'AWS and Vercel',
+                'REST APIs and integrations',
+                'Python',
+                'C# and .NET (foundational)',
+              ].map((skill) => (
                 <li key={skill} className="hanging-indent">
                   {skill}
                 </li>
@@ -73,15 +79,14 @@ function Skills() {
             <h2 className={skillsH2Classes}>Tools</h2>
             <ul className={skillsULClasses}>
               {[
-                'Create React App and Vite',
-                'IDEs: Visual Studio Code, Sublime Text, some Visual Studio, and VSC extensions including ES Lint, Prettier, Code Runner, Copilot, GitLens, etc',
-                'Testing: JEST, Vitest and Playwright',
+                'AI-assisted development: Claude Code and GitHub Copilot',
+                'Visual Studio Code, ESLint and Prettier',
+                'Vite',
+                'Testing: Playwright, Vitest and Jest',
                 'Source control: Git, GitHub and Bitbucket',
-                'Claude Code',
                 'Figma',
-                'Virtualisation: Docker',
+                'Docker',
                 'Zapier and its CLI',
-                'Package managers: npm and yarn',
               ].map((tool) => (
                 <li key={tool} className="hanging-indent">
                   {tool}
@@ -99,7 +104,7 @@ function Skills() {
                 'Problem-solving, troubleshooting, analysis',
                 'Attention to detail',
                 'Commitment, determination and persistence',
-                'My experience across diverse roles in software development, technical support, and customer success has strengthened my ability to understand end-user needs. I am passionate about delivering user-centric solutions that solve business problems.',
+                'Understanding what users need, from years in technical support, training and customer success',
                 'Agile methodology',
               ].map((skill) => (
                 <li key={skill} className="hanging-indent">
